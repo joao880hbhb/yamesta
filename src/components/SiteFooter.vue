@@ -39,6 +39,9 @@ function homeSectionTarget(id: string) {
             <li>
               <RouterLink :to="homeSectionTarget('rekening-donasi')">{{ t('donationAccounts.title') }}</RouterLink>
             </li>
+            <li>
+              <RouterLink :to="homeSectionTarget('lokasi')">{{ t('locations.title') }}</RouterLink>
+            </li>
           </ul>
         </nav>
 
@@ -65,6 +68,87 @@ function homeSectionTarget(id: string) {
               <RouterLink :to="homeSectionTarget(`program-${number}`)">
                 {{ t(`programs.item${number}`) }}
               </RouterLink>
+            </li>
+          </ul>
+        </nav>
+
+        <nav class="footer-column footer-contact" aria-label="Kontak">
+          <h2>Kontak</h2>
+          <ul>
+            <li>
+              <a class="contact-link" href="mailto:yamestaindonesiaa9@gmail.com">
+                <img
+                  class="contact-icon"
+                  src="/images/social%20media/gmail.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>yamestaindonesiaa9@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="contact-link"
+                href="https://wa.me/6285780956636"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  class="contact-icon"
+                  src="/images/social%20media/wa.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>085780956636</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="contact-link"
+                href="https://www.instagram.com/yamestaindonesia/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  class="contact-icon"
+                  src="/images/social%20media/ig.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>Instagram: @yamestaindonesia</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="contact-link"
+                href="https://www.youtube.com/@yamestaindonesiaofficial978"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  class="contact-icon"
+                  src="/images/social%20media/youtube.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>YouTube: Yamesta Indonesia Official</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="contact-link"
+                href="https://www.facebook.com/yamesta.peduli/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  class="contact-icon"
+                  src="/images/social%20media/facebook.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>Facebook: yamesta peduli</span>
+              </a>
             </li>
           </ul>
         </nav>
@@ -135,9 +219,27 @@ function homeSectionTarget(id: string) {
 
 .footer-columns {
   display: grid;
-  grid-template-columns: minmax(240px, 1.65fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(240px, 1.65fr) repeat(4, minmax(0, 1fr));
   gap: clamp(28px, 4vw, 62px);
   padding-bottom: 56px;
+}
+
+.footer-contact a {
+  overflow-wrap: anywhere;
+}
+
+.footer-contact .contact-link {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 9px;
+}
+
+.contact-icon {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  object-fit: contain;
 }
 
 .footer-brand {
