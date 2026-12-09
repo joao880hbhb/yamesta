@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { RouterView, useRoute } from "vue-router";
 import ActivityShowcase from "./components/ActivityShowcase.vue";
 import BranchLocations from "./components/BranchLocations.vue";
 import DonationAccounts from "./components/DonationAccounts.vue";
 import SiteFooter from "./components/SiteFooter.vue";
+import { activities } from "./data/activities";
 import { vScrollReveal } from "./directives/scrollReveal";
 import { localeOptions, type LocaleCode } from "./i18n";
 
 const { locale, t } = useI18n();
 const route = useRoute();
+const siteUrl = "https://yamestaindonesia.site";
 const languageMenuOpen = ref(false);
 const mobileMenuOpen = ref(false);
 const heroActivityPhoto = "/images/activity-feature.jpg";
@@ -20,6 +22,56 @@ const whatsappUrl = "https://wa.me/6285780956636?text=Halo%20YAMESTA%20Indonesia
 const isHomePage = computed(() => route.name === "home");
 const selectedLanguage = computed(
   () => localeOptions.find((option) => option.value === locale.value) ?? localeOptions[0],
+);
+const pageMetadata = computed(() => {
+  const activity = route.name === "activity-detail"
+    ? activities.find((item) => item.slug === route.params.slug)
+    : undefined;
+
+  if (activity) {
+    return {
+      title: `${activity.title} | YAMESTA Indonesia Peduli`,
+      description: activity.description,
+      url: `${siteUrl}${route.path}`,
+    };
+  }
+
+  if (route.name === "activity-list") {
+    return {
+      title: "Daftar Kegiatan Sosial | YAMESTA Indonesia Peduli",
+      description: "Lihat dokumentasi kegiatan sosial, pendidikan, dan kepedulian YAMESTA Indonesia Peduli.",
+      url: `${siteUrl}${route.path}`,
+    };
+  }
+
+  return {
+    title: "YAMESTA Indonesia Peduli",
+    description:
+      "YAMESTA Indonesia Peduli bergerak dalam kegiatan sosial, pendidikan, dan kepedulian masyarakat. Kenali program, kegiatan, dan cara berdonasi.",
+    url: `${siteUrl}${route.path}`,
+  };
+});
+
+function updateMetadata(selector: string, attribute: "content" | "href", value: string) {
+  const element = document.querySelector(selector);
+  if (element) {
+    element.setAttribute(attribute, value);
+  }
+}
+
+watch(
+  pageMetadata,
+  ({ title, description, url }) => {
+    document.title = title;
+    updateMetadata('meta[name="description"]', "content", description);
+    updateMetadata('meta[property="og:title"]', "content", title);
+    updateMetadata('meta[property="og:description"]', "content", description);
+    updateMetadata('meta[property="og:url"]', "content", url);
+    updateMetadata('link[rel="canonical"]', "href", url);
+    updateMetadata('meta[name="twitter:title"]', "content", title);
+    updateMetadata('meta[name="twitter:description"]', "content", description);
+  },
+  { immediate: true },
 );
 
 function homeSectionTarget(id: string) {
