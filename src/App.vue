@@ -12,7 +12,7 @@ import { localeOptions, type LocaleCode } from "./i18n";
 
 const { locale, t } = useI18n();
 const route = useRoute();
-const siteUrl = "https://yamestaindonesia.site";
+const siteUrl = "https://www.yamestaindonesia.site";
 const languageMenuOpen = ref(false);
 const mobileMenuOpen = ref(false);
 const heroActivityPhoto = "/images/activity-feature.jpg";
@@ -24,9 +24,10 @@ const selectedLanguage = computed(
   () => localeOptions.find((option) => option.value === locale.value) ?? localeOptions[0],
 );
 const pageMetadata = computed(() => {
-  const activity = route.name === "activity-detail"
-    ? activities.find((item) => item.slug === route.params.slug)
-    : undefined;
+  const activity =
+    route.name === "activity-detail"
+      ? activities.find((item) => item.slug === route.params.slug)
+      : undefined;
 
   if (activity) {
     return {
@@ -39,7 +40,8 @@ const pageMetadata = computed(() => {
   if (route.name === "activity-list") {
     return {
       title: "Daftar Kegiatan Sosial | YAMESTA Indonesia Peduli",
-      description: "Lihat dokumentasi kegiatan sosial, pendidikan, dan kepedulian YAMESTA Indonesia Peduli.",
+      description:
+        "Lihat dokumentasi kegiatan sosial, pendidikan, dan kepedulian YAMESTA Indonesia Peduli.",
       url: `${siteUrl}${route.path}`,
     };
   }
