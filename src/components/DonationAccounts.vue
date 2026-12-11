@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
-import { vScrollReveal } from '../directives/scrollReveal'
+import { useI18n } from "vue-i18n";
+import { vScrollReveal } from "../directives/scrollReveal";
 
-const { t } = useI18n()
+const { t } = useI18n();
 
 const accounts = [
-  { name: 'BCA', number: '6871761695', logo: '/images/bank/logo-bcapng-32694.png' },
-  { name: 'Mandiri', number: '1670000623040', logo: '/images/bank/mandiri.png' },
-  { name: 'BRI', number: '092901014690538', logo: '/images/bank/BRI_2025.png' },
-  { name: 'BNI', number: '1222202000', logo: '/images/bank/logo-bnipng-32738.png' },
-  { name: 'BJB', number: '0111948895100', logo: '/images/bank/bjb.png' },
-  { name: 'BSI', number: '7097980556', logo: '/images/bank/bsi.png' },
-]
+  { name: "BCA", number: "6871761695", logo: "/images/bank/logo-bcapng-32694.png" },
+  { name: "Mandiri", number: "1670000623040", logo: "/images/bank/mandiri.png" },
+  { name: "BRI", number: "092901014690538", logo: "/images/bank/BRI_2025.png" },
+  { name: "BNI", number: "1222202000", logo: "/images/bank/logo-bnipng-32738.png" },
+  { name: "BJB", number: "0111948895100", logo: "/images/bank/bjb.png" },
+  { name: "BSI", number: "7097980556", logo: "/images/bank/bsi.png" },
+  { name: "Bank Jateng", number: "70000000000", logo: "/images/bank/bank-jateng.png" },
+];
 </script>
 
 <template>
@@ -19,17 +20,22 @@ const accounts = [
     <div class="donation-inner">
       <header class="donation-heading" v-scroll-reveal>
         <p class="donation-eyebrow">YAMESTA INDONESIA PEDULI</p>
-        <h2 id="donation-accounts-title">{{ t('donationAccounts.title') }}</h2>
-        <p>{{ t('donationAccounts.description') }}</p>
+        <h2 id="donation-accounts-title">{{ t("donationAccounts.title") }}</h2>
+        <p>{{ t("donationAccounts.description") }}</p>
       </header>
 
       <ul class="account-grid">
         <li v-for="account in accounts" :key="account.name" class="account-card" v-scroll-reveal>
           <div class="account-logo">
-            <img :src="account.logo" :alt="t('donationAccounts.logoAlt', { bank: account.name })" loading="lazy" decoding="async" />
+            <img
+              :src="account.logo"
+              :alt="t('donationAccounts.logoAlt', { bank: account.name })"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <h3>{{ account.name }}</h3>
-          <p class="account-label">{{ t('donationAccounts.accountLabel') }}</p>
+          <p class="account-label">{{ t("donationAccounts.accountLabel") }}</p>
           <p class="account-number">{{ account.number }}</p>
         </li>
       </ul>

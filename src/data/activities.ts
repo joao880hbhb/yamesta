@@ -12,8 +12,8 @@ function activityPhoto(filename: string) {
 export const activities: Activity[] = [
   {
     slug: 'persiapan-paket-jumat-berkah',
-    title: 'Persiapan Paket Jumat Berkah',
-    description: 'Relawan menyiapkan paket berbagi untuk disalurkan kepada masyarakat melalui kegiatan Jumat Berkah.',
+    title: 'Persiapan Paket Sembako Isra Mi’raj',
+    description: 'Paket sembako disiapkan untuk dibagikan kepada anak-anak yatim YAMESTA.',
     image: activityPhoto('IMG_20260206_193412.jpg'),
   },
   {
@@ -24,8 +24,8 @@ export const activities: Activity[] = [
   },
   {
     slug: 'kebersamaan-dalam-pengajian',
-    title: 'Kebersamaan dalam Pengajian',
-    description: 'Warga dan relawan berkumpul dalam kegiatan keagamaan untuk belajar dan berdoa bersama.',
+    title: 'Kebersamaan dalam Berbuka Puasa',
+    description: 'Anak yatim dan civitas berkumpul dalam kegiatan berbuka puasa dengan berbagai hidangan yang disajikan.',
     image: activityPhoto('IMG_20260221_181748.jpg'),
   },
   {
@@ -60,8 +60,8 @@ export const activities: Activity[] = [
   },
   {
     slug: 'pengajian-bersama-anak-yatim',
-    title: 'Pengajian Bersama Anak Yatim',
-    description: 'Anak-anak mengikuti pengajian dan doa bersama dalam suasana penuh kebersamaan.',
+    title: 'Santunan Muharram 1448',
+    description: 'Mengawali tahun baru Hijriah dengan berbagi kebahagiaan bersama adik-adik yatim.',
     image: activityPhoto('IMG_20260705_151145.jpg'),
   },
   {
@@ -78,32 +78,32 @@ export const activities: Activity[] = [
   },
   {
     slug: 'isra-miraj-dan-bekal-ramadan',
-    title: 'Peringatan Isra Mi’raj dan Bekal Ramadan',
-    description: 'Kegiatan keagamaan dan berbagi bekal Ramadan bersama keluarga dan masyarakat.',
+    title: 'Peringatan Isra Mi’raj dan Bekal Ramadhan',
+    description: 'Kegiatan keagamaan dan berbagi bekal Ramadhan bersama adik-adik yatim YAMESTA.',
     image: activityPhoto('WhatsApp Image 2026-02-08 at 16.34.37.jpeg'),
   },
   {
     slug: 'berbagi-paket-ramadan',
-    title: 'Berbagi Paket Ramadan',
-    description: 'Paket bantuan disiapkan dan dibagikan untuk mendukung keluarga menyambut Ramadan.',
+    title: 'Berbagi Paket Isra Mi’raj',
+    description: 'Paket disiapkan dan dibagikan untuk adik-adik YAMESTA Cabang Jonggol.',
     image: activityPhoto('WhatsApp Image 2026-02-14 at 17.44.39.jpeg'),
   },
   {
     slug: 'penyaluran-sembako-untuk-warga',
-    title: 'Penyaluran Sembako untuk Warga',
-    description: 'Bantuan kebutuhan pokok diserahkan kepada warga sebagai wujud kepedulian dan berbagi.',
+    title: 'Penyaluran Paket Lebaran',
+    description: 'Paket Lebaran diserahkan kepada adik-adik yatim YAMESTA Pusat sebagai wujud kepedulian dan berbagi.',
     image: activityPhoto('WhatsApp Image 2026-03-15 at 12.09.23.jpeg'),
   },
   {
     slug: 'jumat-berkah-bersama-penerima-manfaat',
-    title: 'Jumat Berkah bersama Penerima Manfaat',
-    description: 'Relawan berbagi dan bertemu langsung dengan penerima manfaat dalam kegiatan sosial.',
+    title: 'Santunan Paket Lebaran',
+    description: 'Paket Lebaran diserahkan kepada dhuafa sekitar YAMESTA Cabang Cikarang sebagai wujud kepedulian dan berbagi.',
     image: activityPhoto('WhatsApp Image 2026-03-15 at 17.48.24.jpeg'),
   },
   {
     slug: 'paket-berbagi-untuk-keluarga',
-    title: 'Paket Berbagi untuk Keluarga',
-    description: 'Paket berbagi dikumpulkan untuk disalurkan kepada keluarga yang membutuhkan.',
+    title: 'Penyaluran Paket Lebaran dan Santunan',
+    description: 'Paket Lebaran dan santunan diserahkan kepada adik-adik yatim YAMESTA Cabang Cimahi sebagai wujud kepedulian dan berbagi.',
     image: activityPhoto('WhatsApp Image 2026-03-15 at 21.29.42.jpeg'),
   },
   {
