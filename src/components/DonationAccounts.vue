@@ -11,7 +11,6 @@ const accounts = [
   { name: "BNI", number: "1222202000", logo: "/images/bank/logo-bnipng-32738.png" },
   { name: "BJB", number: "0111948895100", logo: "/images/bank/bjb.png" },
   { name: "BSI", number: "7097980556", logo: "/images/bank/bsi.png" },
-  { name: "Bank Jateng", number: "70000000000", logo: "/images/bank/bank-jateng.png" },
 ];
 </script>
 
